@@ -1,0 +1,20 @@
+name: Verify PR 1 masking
+on:
+  push:
+    branches: [codex/verify-pr-1-88776ba]
+permissions:
+  contents: read
+jobs:
+  masking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 88776ba36c97b42bf858832929323d05a7578f1e
+          persist-credentials: false
+      - uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go test -short ./pkg/runner -run '^TestValueMasker$' -count=1 -v
