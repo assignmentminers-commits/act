@@ -57,6 +57,12 @@ func TestValueMasker(t *testing.T) {
 			want:    "token=***",
 		},
 		{
+			name:    "short mask prefix of longer mask",
+			message: "token=" + prefixToken + " id=" + shortID,
+			masks:   []string{shortID, prefixToken},
+			want:    "token=*** id=***",
+		},
+		{
 			name:    "identical values",
 			message: "x=s3cr3t",
 			secrets: map[string]string{"a": "s3cr3t", "b": "s3cr3t"},
